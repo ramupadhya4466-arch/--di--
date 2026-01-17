@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Betuu's Secret Diary</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.05); }
+    }
+    
+    @keyframes pageTurn {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+    
+    @keyframes bookOpen {
+      0% { transform: perspective(1500px) rotateY(0deg) scale(0.8); }
+      100% { transform: perspective(1500px) rotateY(-30deg) scale(1); }
+    }
+    
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(244, 114, 182, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(244, 114, 182, 0.6); }
+    }
+    
+    .book-cover {
+      background: linear-gradient(145deg, #f9a8d4 0%, #f472b6 30%, #ec4899 70%, #db2777 100%);
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .book-cover:hover {
+      animation: none;
+      transform: scale(1.02);
+    }
+    
+    .gold-emboss {
+      color: #ffd700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,215,0,0.5);
+    }
+    
+    .page-content {
+      background: linear-gradient(to bottom, #fff9fc 0%, #fdf2f8 100%);
+      background-image: 
+        repeating-linear-gradient(transparent, transparent 31px, #fce7f3 31px, #fce7f3 32px);
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #dc2626, #991b1b, #7f1d1d);
+      box-shadow: 3px 3px 10px rgba(0,0,0,0.4), inset -2px -2px 5px rgba(0,0,0,0.3), inset 2px 2px 5px rgba(255,255,255,0.2);
+    }
+    
+    .ribbon {
+      background: linear-gradient(90deg, #f472b6, #ec4899, #f472b6);
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .password-input {
+      background: rgba(255,255,255,0.9);
+      border: 2px solid #f9a8d4;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+    
+    .password-input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
+    }
+    
+    .page-indicator {
+      transition: all 0.3s ease;
+    }
+    
+    .page-indicator.active {
+      background: #ec4899;
+      transform: scale(1.3);
+    }
+    
+    .photo-frame {
+      border: 8px solid #fdf2f8;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2), inset 0 0 20px rgba(244,114,182,0.1);
+    }
+    
+    .diary-text {
+      font-family: 'Dancing Script', cursive;
+      line-height: 32px;
+    }
+    
+    .title-text {
+      font-family: 'Great Vibes', cursive;
+    }
+    
+    .body-text {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .nav-arrow {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 2px solid #f9a8d4;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-arrow:hover {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      transform: scale(1.1);
+      box-shadow: 0 5px 20px rgba(244,114,182,0.4);
+    }
+    
+    .emoji-nav {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+    }
+    
+    .emoji-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .emoji-btn:hover {
+      transform: scale(1.3) rotate(10deg);
+    }
+    
+    .emoji-btn.active {
+      transform: scale(1.4);
+      filter: drop-shadow(0 0 10px rgba(236,72,153,0.8));
+    }
+    
+    /* Hide scrollbar but keep functionality */
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-pink-50 via-rose-50 to-pink-100 overflow-hidden"><!-- Floating Hearts Background -->
+  <div id="hearts-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div><!-- SCREEN 1: Book Cover -->
+  <div id="book-cover-screen" class="fixed inset-0 flex items-center justify-center z-50 bg-gradient-to-br from-pink-100 via-rose-100 to-pink-200">
+   <div class="book-cover relative w-80 h-[450px] md:w-96 md:h-[520px] rounded-r-lg rounded-l-sm cursor-pointer shadow-2xl transition-all duration-500 hover:shadow-pink-400/50" onclick="openBook()"><!-- Book Spine -->
+    <div class="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-pink-700 to-pink-600 rounded-l-sm"></div><!-- Leather Texture Overlay -->
+    <div class="absolute inset-0 opacity-20 rounded-r-lg" style="background-image: url('data:image/svg+xml,<svg xmlns=\" http: www.w3.org 2000 svg\ width="\&quot;100\&quot;" height="\&quot;100\&quot;" viewbox="\&quot;0" 0 100 100\>
+     <circle cx="\&quot;50\&quot;" cy="\&quot;50\&quot;" r="\&quot;1\&quot;" fill="\&quot;%23000\&quot;/">
+      ');"&gt;
+     </circle>
+    </div><!-- Gold Corner Decorations -->
+    <div class="absolute top-4 left-8 right-4 h-16 border-t-4 border-l-4 border-r-4 border-yellow-400/60 rounded-t-lg"></div>
+    <div class="absolute bottom-4 left-8 right-4 h-16 border-b-4 border-l-4 border-r-4 border-yellow-400/60 rounded-b-lg"></div><!-- Wax Seal -->
+    <div class="wax-seal absolute -right-4 top-1/2 transform -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center z-10"><span class="text-yellow-300 text-2xl">♥</span>
+    </div><!-- Ribbon Bookmark -->
+    <div class="ribbon absolute top-0 right-12 w-6 h-32 rounded-b-full"></div><!-- Book Title -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
+     <div class="sparkle" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
+     <div class="sparkle" style="top: 30%; right: 25%; animation-delay: 0.5s;"></div>
+     <div class="sparkle" style="bottom: 25%; left: 30%; animation-delay: 1s;"></div>
+     <h1 class="title-text gold-emboss text-4xl md:text-5xl mb-4" id="cover-title">Betuu's Diary</h1>
+     <p class="text-pink-200 text-lg italic body-text">A Story of Love &amp; Forever</p>
+     <div class="mt-8 flex items-center gap-2 text-yellow-300/80"><span class="text-2xl animate-pulse">💖</span> <span class="diary-text text-sm">Click to Open</span> <span class="text-2xl animate-pulse">💖</span>
+     </div>
+    </div><!-- Sparkles -->
+    <div class="absolute inset-0 pointer-events-none">
+     <div class="sparkle" style="top: 10%; left: 15%; animation-delay: 0.2s;"></div>
+     <div class="sparkle" style="top: 60%; right: 20%; animation-delay: 0.7s;"></div>
+     <div class="sparkle" style="bottom: 15%; left: 25%; animation-delay: 1.2s;"></div>
+    </div>
+   </div>
+   <p class="absolute bottom-8 text-pink-400 diary-text text-lg animate-pulse">Touch the diary to begin...</p>
+  </div><!-- SCREEN 2: Password Lock -->
+  <div id="password-screen" class="fixed inset-0 flex items-center justify-center z-40 bg-gradient-to-br from-pink-100 via-rose-100 to-pink-200 hidden">
+   <div class="absolute inset-0 backdrop-blur-sm"></div>
+   <div class="relative bg-white/90 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl max-w-md mx-4 text-center" style="animation: fadeInUp 0.8s ease-out;"><!-- Lock Icon -->
+    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center shadow-lg" style="animation: heartbeat 1.5s ease-in-out infinite;"><span class="text-4xl">🔐</span>
+    </div>
+    <h2 class="title-text text-3xl md:text-4xl text-pink-600 mb-2">Sirf tumare liye </h2>
+    <p class="text-pink-400 body-text mb-8" id="password-hint">Enter the password to unlock your diary...</p>
+    <div class="relative mb-6"><input type="password" id="password-input" class="password-input w-full px-6 py-4 rounded-full text-center text-xl diary-text text-pink-600 outline-none" placeholder="💕 Password 💕" onkeypress="if(event.key === 'Enter') checkPassword()">
+    </div><button onclick="checkPassword()" class="w-full py-4 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 text-white text-xl diary-text shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"> Open My Heart 💖 </button>
+    <p id="error-msg" class="mt-4 text-red-400 body-text hidden">Wrong password, try again my love 💔</p>
+   </div>
+  </div><!-- SCREEN 3: Main Diary -->
+  <div id="diary-screen" class="fixed inset-0 hidden"><!-- Emoji Navigation Bar -->
+   <div class="emoji-nav fixed top-0 left-0 right-0 z-30 px-2 py-3 shadow-lg">
+    <div class="flex justify-center gap-1 md:gap-2 flex-wrap max-w-4xl mx-auto" id="emoji-nav"><!-- Emojis will be inserted here -->
+    </div>
+   </div><!-- Page Container -->
+   <div class="absolute inset-0 pt-16 pb-20 px-2 md:px-8 overflow-hidden">
+    <div id="pages-container" class="h-full flex items-center justify-center"><!-- Pages will be inserted here -->
+    </div>
+   </div><!-- Navigation Arrows --> <button id="prev-btn" onclick="prevPage()" class="nav-arrow fixed left-2 md:left-6 top-1/2 transform -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-20 shadow-lg"> <span class="text-pink-500 text-2xl">←</span> </button> <button id="next-btn" onclick="nextPage()" class="nav-arrow fixed right-2 md:right-6 top-1/2 transform -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-20 shadow-lg"> <span class="text-pink-500 text-2xl">→</span> </button> <!-- Page Indicators -->
+   <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1 md:gap-2 z-20 flex-wrap justify-center max-w-xs md:max-w-2xl" id="page-indicators"><!-- Indicators will be inserted here -->
+   </div><!-- Page Counter -->
+   <div class="fixed bottom-16 left-1/2 transform -translate-x-1/2 z-20"><span id="page-counter" class="diary-text text-pink-400 text-lg bg-white/80 px-4 py-1 rounded-full shadow">Page 1 of 30</span>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      book_title: "Betuu's Diary",
+      password_hint: "Enter the password to unlock your diary..."
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Page Data
+    const pages = [
+      {
+        emoji: "💗",
+        title: "Moments Frozen in Time",
+        photo: "https://i.ibb.co/YF6L3Lrt/1.jpg",
+        content: `My dearest Betuu,
+        There are moments in life that don’t fade with time. They don’t blur, they don’t weaken, and they don’t disappear. Instead, they stay frozen — perfectly alive — somewhere deep inside the heart. You are the reason so many of my moments have become timeless.
+
+I remember the smallest details. The way your voice sounds when you say my name. The way time seems to slow down when we talk. The way everything else fades when it’s just you and me. These moments may look ordinary to the world, but to me, they are priceless memories engraved forever.
+
+Even when days pass and situations change, those moments remain untouched. I replay them in my mind like a favorite scene from a movie — one I never get tired of watching. They remind me why I smile for no reason sometimes. Why my heart feels full even in silence.
+
+If time ever tries to take you away from me, it won’t succeed. Because parts of you already live in moments that will never move forward, never grow old, and never disappear. They are frozen in time, just like my love for you.
+
+I don’t need grand moments to remember you. Sometimes it’s the simplest things — a random song, a familiar phrase, a soft silence — and suddenly I’m back in one of those frozen moments with you. Smiling. Missing. Loving. It’s beautiful how effortlessly you live in my thoughts, how naturally you belong there.
+
+
+You are not just a part of my moments — you are the meaning behind them. The reason they matter. The reason they stay. And no matter where life leads us, no matter how time moves forward, these moments will always remain untouched, glowing softly in my heart.
+Forever holding onto us,
+Yours ❤️`
+      },
+      {
+        emoji: "🌸",
+        title: "Your Beautiful Soul",
+        photo: "https://i.ibb.co/gnbc3Fy/2.jpg",
+        content: `My precious Betuu,
+
+Have I ever told you how beautiful your soul is? Not just your face – though that's poetry in itself – but the essence of who you are. The way you care about others, the way you light up when you talk about things you love, the way you make everyone around you feel special without even trying.
+
+I've watched you be kind to strangers, patient with those who don't deserve it, and strong when the world tried to break you. Every time I think I couldn't possibly love you more, you do something that makes my heart expand in ways I didn't know were possible.
+
+You have this incredible ability to make ordinary moments feel magical. A simple conversation with you feels like an adventure. A regular day becomes memorable just because you were in it. You've shown me that love isn't just about grand gestures – it's about consistency, it's about choosing someone every single day, it's about finding home in a person.
+
+Sometimes I sit and wonder what I did in my past lives to deserve someone like you. Maybe I saved kingdoms, maybe I moved mountains, maybe I wrote the most beautiful poetry – because nothing less could have earned me the privilege of loving you.
+
+Your flaws? They make you real. Your insecurities? They remind me that even angels have doubts. Your tears? They break my heart but also show me how deeply you feel. Every part of you – the confident and the scared, the strong and the vulnerable – I love it all unconditionally.
+
+You are not just my girlfriend. You are my best friend, my confidante, my safe place, and my greatest adventure. You are the answer to prayers I forgot I prayed and the solution to problems I didn't know I had.
+
+Loving every piece of you,
+Always yours 💖`
+      },
+      {
+        emoji: "🌙",
+        title: "Your Presence Matters",
+        photo: "https://i.ibb.co/nsnZypnS/3.jpg",
+        content: `My beloved Betuu,
+        Sometimes I realize that happiness doesn’t come from big moments or perfect days. It comes from you. From your presence. From the simple fact that you exist beside me in this world. You don’t have to say anything, do anything extraordinary, or try to make things better. Just knowing that you are there changes everything. The noise inside my mind quiets down when you’re around. My worries feel lighter, my fears less scary, and my heart feels safe.
+
+There are moments when life feels heavy, when words fail me, and when I don’t even know what I need. And in those moments, all I want is you near me. Not advice, not solutions—just you. Your presence feels like home, like a calm place where I can finally breathe. When you sit beside me, even silence feels meaningful. It feels full, not empty.
+
+You have this quiet power over me. Without realizing it, you bring peace into my chaos. You make ordinary moments feel special just by being part of them. Whether we’re talking, laughing, or doing absolutely nothing, your presence reminds me that I’m not alone. And honestly, that’s more than enough for me. Always.`
+      },
+      {
+        emoji: "🦋",
+        title: "How You Changed Me",
+        photo: "https://i.ibb.co/MwNm8F9/4.jpg",
+        content: `My darling Betuu,
+
+Before you, I was a different person. I was harder, more closed off, more afraid of vulnerability. I had built walls around my heart so high that I couldn't even see over them anymore. I thought protecting myself meant keeping everyone at a distance.
+
+And then you came along with your warmth, your patience, and your unconditional love. You didn't try to break down my walls – you just stood outside them and loved me anyway. Day after day, you showed me that being soft wasn't a weakness, that letting someone in wasn't dangerous, that love didn't have to hurt.
+
+Slowly, brick by brick, I started dismantling those walls myself. Because of you, I wanted to be different. I wanted to be the person you deserved, even though you insisted I was already enough. Your belief in me gave me belief in myself.
+
+You taught me how to express my feelings instead of burying them. You taught me that it's okay to cry, to be scared, to need someone. You taught me that strength isn't about pretending everything is fine – it's about being honest about when it isn't.
+
+I'm a better person because of you, Betuu. Not because you asked me to change, but because loving you made me want to become the best version of myself. Your love didn't complete me – it inspired me to complete myself.
+
+I laugh more now. I feel more. I hope more. I dream bigger because you showed me that dreams can come true – after all, you're the walking proof of my biggest dream becoming reality.
+
+Thank you for seeing the potential in me when I couldn't see it myself. Thank you for being patient while I figured out how to be the partner you deserve. Thank you for loving me through my transformation.
+
+Forever growing because of you,
+Your transformed lover 🦋`
+      },
+      {
+        emoji: "💫",
+        title: "The Way You Look At Me – The Effect of Your Eyes",
+        photo: "https://i.ibb.co/Ld4S05kQ/Whats-App-Image-2026-01-01-at-6-04-01-PM-1.jpg",
+        content: `My sweetest Betuu,
+The way you look at me is something I’ll never fully understand, yet I feel it deeply every time it happens. There’s something in your eyes that reaches places in my heart I didn’t even know existed. It’s not just a glance—it’s a feeling. When you look at me, I feel seen, truly seen, in a way no one else has ever made me feel.
+
+Sometimes your eyes are soft, full of warmth and care, and in those moments I feel loved without a single word being spoken. Other times, there’s intensity in your gaze, a quiet fire that makes my heart race and my breath slow down at the same time. It’s overwhelming in the most beautiful way. Your eyes have the power to make me forget everything else around me.
+
+That look of yours makes me feel confident, desired, and deeply connected to you. It tells me things your lips never say. It tells me I matter. It tells me I belong. And every time our eyes meet, it feels like a silent conversation only we understand. If love had a language without words, it would look exactly like the way you look at me.,
+Yours in every small way 💫`
+      },
+      {
+        emoji: "🌹",
+        title: "My Promise To You",
+        photo: "https://i.ibb.co/B55pvdMD/Whats-App-Image-2026-01-01-at-6-04-01-PM-2.jpg",
+        content: `My forever Betuu,
+
+Today, I want to make you some promises. Not because I have to, but because I want you to know exactly what you mean to me and what I'm committed to giving you.
+
+I promise to love you on your good days and your bad days. When you're shining bright and when you feel like you've lost your spark – I'll be right here, loving you the same.
+
+I promise to listen. Really listen. To your words, to your silences, to the things you're afraid to say out loud. I promise to be your safe space where you can be completely yourself without any judgment.
+
+I promise to fight for us. When things get hard – and they will because life is unpredictable – I won't run away. I'll stay and face every storm with you, holding your hand through it all.
+
+I promise to keep choosing you. Every day, in every moment, in every situation. When easier options appear, when doubts creep in, when the world tells us we won't make it – I'll keep choosing you.
+
+I promise to grow with you, not apart from you. To evolve together, to change together, to become better together. Our love isn't static – it's a living, breathing thing that I promise to nurture every day.
+
+I promise to never take you for granted. To always appreciate what we have, to never stop seeing the miracle that you are, to keep falling in love with you over and over again.
+
+I promise to be your biggest fan, your strongest support, your safest harbor. Whatever dreams you have, I'll help you chase them. Whatever fears you have, I'll help you face them.
+
+These aren't just words, Betuu. These are commitments I'm making to you and to us. I may not be perfect, but I promise to always try my best for you.
+
+With every promise I can make,
+Your faithful lover 🌹`
+      },
+      {
+        emoji: "🌙",
+        title: "Missing You Without Saying It – Feeling Your Absence in Silence",
+        photo: "https://i.ibb.co/7xGBscGw/Whats-App-Image-2026-01-01-at-6-04-01-PM-3.jpg",
+        content: `My dearest Betuu,
+        I miss you in ways I don’t always say out loud. Not because the feeling isn’t strong, but because it’s so deep that words sometimes feel too small for it. I miss you in the quiet moments, when my day slows down and your absence becomes louder than any sound. I miss you in the pauses, in the spaces where you should be.
+
+I miss you when something good happens and you’re the first person I want to tell—but can’t. I miss you when I see something that reminds me of you, even in the smallest ways. A song, a place, a random thought—suddenly you’re everywhere, and I feel that ache in my chest that only you can fill.
+
+Even when I don’t say “I miss you,” my heart says it constantly. It shows in the way I think of you without trying, in the way my mood changes, and in the way I quietly hope you’re thinking of me too. Missing you has become a silent habit, one that lives with me every day. And no matter how strong I try to be, the truth remains simple—I miss you, deeply, endlessly, without needing to say it.
+Counting the days until I see you again,
+Your missing piece 🌙`
+      },
+      {
+        emoji: "💕",
+        title: "Our Future Together",
+        photo: "https://i.ibb.co/6RXtBwYw/Whats-App-Image-2026-01-01-at-6-04-01-PM-5.jpg",
+        content: `My forever love Betuu,
+
+Do you ever close your eyes and imagine our future? I do. All the time. And every single vision fills me with so much hope and happiness.
+
+I imagine us in our own little home – nothing fancy, just a cozy space filled with love and laughter. I imagine lazy Sunday mornings where we stay in bed too long, talking about nothing and everything. I imagine cooking together, even if we burn the food, laughing at our failures and trying again.
+
+I imagine growing old with you. Gray hair, wrinkles, slower steps – but still holding hands, still making each other laugh, still looking at each other with love in our eyes. I want to be that old couple that young people look at and think, "I want a love like that."
+
+I imagine the hard times too – because no life is without struggles. But in every difficult moment I imagine, we're facing it together. United, strong, unbreakable. Because that's what we are, Betuu. A team. Partners in everything.
+
+I imagine celebrating your successes as if they were my own. I imagine supporting you through your failures and reminding you of your worth. I imagine building a life together, brick by brick, dream by dream.
+
+Our future isn't just a fantasy to me – it's a goal I'm actively working towards. Every decision I make, I make with us in mind. Every plan I create includes you. You're not just part of my future; you are my future.
+
+And I know the road ahead might not be easy. There will be obstacles, doubts, challenges. But as long as I'm walking that road with you, I'm not scared. With you by my side, I feel like I can face anything.
+
+Let's build that beautiful life together, shall we?
+
+Dreaming of us always,
+Your future partner in everything 💕`
+      },
+      {
+        emoji: "🔥",
+        title: "The Passion Between Us",
+        photo: "https://i.ibb.co/cK8x5fbP/Whats-App-Image-2026-01-01-at-6-04-01-PM-6.jpg",
+        content: `My intoxicating Betuu,
+
+There's a fire between us that I've never experienced with anyone else. A connection so intense, so deep, that sometimes it takes my breath away.
+
+When I look at you, I don't just see beauty – though you are the most beautiful person I've ever known. I see my person. My match. The one soul in this entire universe that was designed to fit perfectly with mine.
+
+The way my heart races when I see your name on my phone. The way my entire mood lifts when I hear your voice. The way everything feels more vivid, more alive, more meaningful when you're around – that's not just attraction. That's soul-deep connection.
+
+You make me feel things I didn't know I was capable of feeling. Emotions so strong they sometimes scare me with their intensity. A longing so deep it feels like it's carved into my bones. A love so fierce it could burn down kingdoms.
+
+But you know what makes our passion even more special? It's not just physical. It's emotional, intellectual, spiritual. We connect on every level possible. We can talk for hours and never run out of things to say. We can sit in silence and still feel completely connected.
+
+You're the only person who has ever seen all of me – the good, the bad, the ugly – and loved me anyway. That kind of acceptance, that kind of unconditional love, is incredibly rare. And it fuels the fire between us, making it burn brighter every single day.
+
+I don't want a lukewarm love. I want what we have – passionate, intense, all-consuming. I want to feel everything with you. The highs, the lows, the in-betweens. All of it.
+
+Burning for you always,
+Your passionate lover 🔥`
+      },
+      {
+        emoji: "😢",
+        title: "When We Fight",
+        photo: "https://i.ibb.co/spm9zc65/Whats-App-Image-2026-01-01-at-6-04-01-PM-7.jpg",
+        content: `My precious Betuu,
+
+I hate when we fight. It's the worst feeling in the world – being at odds with the person you love most. But you know what? Even our fights show how much we love each other.
+
+When we argue, it's never because we don't care. It's usually because we care too much. Because our expectations are high, our feelings are deep, and our hearts are so intertwined that any discord feels unbearable.
+
+I want you to know that even when I'm angry, I still love you. Even when I say things I don't mean – words that come from hurt, not hate – underneath it all, my love for you never wavers. Not for a second.
+
+Our fights don't define us. What defines us is what happens after. How we come back to each other, how we apologize, how we work through our issues instead of running away from them. That's the real test of love, and we pass it every time.
+
+I'm not perfect, Betuu. I make mistakes. I get defensive. I sometimes let my pride get in the way. But I'm always willing to look at myself honestly, to grow, to change, to become better for you and for us.
+
+And I know you do the same. You fight for us even when you're hurting. You stay even when it would be easier to leave. You love me through my worst moments, believing in the best of me.
+
+Let's promise each other something – no matter how bad a fight gets, we'll never go to sleep angry. We'll work it out, talk it through, hug it out if we have to. Because nothing is worth losing you over. Nothing.
+
+Even in our storms, I love you,
+Your imperfect but devoted lover 😢`
+      },
+      {
+        emoji: "🌈",
+        title: "You Are My Rainbow",
+        photo: "https://i.ibb.co/S74n6C5t/Whats-App-Image-2026-01-01-at-6-04-01-PM-8.jpg",
+        content: `My colorful Betuu,
+
+Before you, my world was in black and white. I was going through the motions of life without really feeling it. Days blended into each other, everything seemed dull, and I had forgotten what it felt like to be truly happy.
+
+Then you came, and suddenly there were colors everywhere. Bright, vibrant, beautiful colors that I had never noticed before. You painted my world with love, with laughter, with hope. You showed me that life could be beautiful.
+
+You are every color of my rainbow, Betuu. You're the red of passion, the orange of warmth, the yellow of happiness, the green of growth, the blue of trust, the purple of devotion. You are everything that makes life worth living.
+
+When it rains in my life, you remind me that rainbows come after storms. When darkness threatens to overwhelm me, you shine so bright that the shadows retreat. When I feel lost, your love becomes my compass.
+
+I used to think happiness was something that happened to you. Now I know it's something you create with the right person. And you, my love, are the right person. Every moment with you is a masterpiece, every memory we create is a stroke of color on my life.
+
+Thank you for bringing color back to my world. Thank you for being my light in the darkness, my hope in despair, my rainbow after every storm. Without you, life would go back to being gray, and I never want to experience that again.
+
+You are not just part of my world – you are the reason my world is beautiful.
+
+Living in color because of you,
+Your grateful rainbow chaser 🌈`
+      },
+      {
+        emoji: "✨",
+        title: "Magic With You",
+        photo: "https://i.ibb.co/S91P1DF/Whats-App-Image-2026-01-01-at-6-04-01-PM-9.jpg",
+        content: `My magical Betuu,
+
+There's something magical about you. Something that can't be explained by logic or reason. Something that transcends the ordinary and touches the realm of the extraordinary.
+
+When you smile, the whole world seems to smile with you. When you laugh, it's like hearing the most beautiful melody ever composed. When you look at me with those eyes full of love, I feel like the luckiest person in the entire universe.
+
+The magic between us isn't just in the big moments. It's in the everyday miracles we create together. A random text that makes me smile. A call that erases all the stress of the day. A memory we share that becomes a treasure we'll keep forever.
+
+You've made me believe in things I had given up on. Love, forever, soulmates – words that used to feel empty now overflow with meaning because of you. You've restored my faith in the impossible.
+
+Sometimes I wonder if I'm dreaming. If someone as wonderful as you could really exist, could really love someone like me. Then I pinch myself, and I realize it's all real. You're real. This love is real. And that's the biggest magic of all.
+
+I don't need fairy tales when I have you. I don't need fantasy when my reality is so beautiful. Every day with you feels like living in a dream I never want to wake up from.
+
+You've taught me that magic isn't about supernatural powers or impossible feats. It's about finding someone who makes the ordinary feel extraordinary. And with you, every moment is magical.
+
+Living in our magical world,
+Your enchanted lover ✨`
+      },
+      {
+        emoji: "🎭",
+        title: "My Fears About Us",
+        photo: "https://i.ibb.co/xqh7Kzx6/Whats-App-Image-2026-01-01-at-6-04-01-PM-10.jpg",
+        content: `My beloved Betuu,
+
+I need to be honest with you about something. I'm scared sometimes. Scared of losing you. Scared of not being enough. Scared that this beautiful thing we have could somehow slip through my fingers.
+
+I know it might seem strange – someone who professes such love also admitting to such fear. But the truth is, the more you love someone, the more terrifying the thought of losing them becomes.
+
+I'm scared of the distance between us, worried that time and space might somehow dilute what we have. I'm scared of my own imperfections, afraid that one day you'll see all my flaws and wonder why you ever loved me.
+
+I'm scared of the future and its uncertainties. What if life takes us in different directions? What if circumstances beyond our control pull us apart? What if I can't give you the life you deserve?
+
+But here's what I've learned about fear and love – they can coexist. Being scared doesn't mean I love you any less. If anything, it means I love you so much that the thought of losing you is unbearable.
+
+Instead of letting fear control me, I'm choosing to use it as motivation. To love you harder, to try my best, to never take a single moment with you for granted. My fear reminds me to cherish you, to fight for us, to never become complacent.
+
+So yes, I'm scared. But I'm also brave – brave enough to love you despite the fear, brave enough to be vulnerable, brave enough to bet everything on us.
+
+Thank you for being worth the fear,
+Your scared but brave lover 🎭`
+      },
+      {
+        emoji: "🌺",
+        title: "You Deserve The World",
+        photo: "https://i.ibb.co/bR3ghsRv/Whats-App-Image-2026-01-01-at-6-04-01-PM.jpg",
+        content: `My deserving Betuu,
+
+If I could, I would give you the entire world. I would pluck stars from the sky and string them into a necklace for you. I would move mountains to see you smile. I would cross oceans to hold your hand.
+
+You deserve everything good that life has to offer. You deserve unconditional love, unwavering support, and happiness that never fades. You deserve someone who sees your worth even when you can't see it yourself. You deserve to be chosen, every single day, without question.
+
+I know I can't literally give you the world. But I can give you my world. I can give you my whole heart, my complete devotion, my endless commitment. I can give you my best, my worst, my everything.
+
+Sometimes I feel frustrated that I can't do more for you. That I can't buy you everything you want, take you everywhere you want to go, solve all your problems with a wave of my hand. But I've come to realize that love isn't about what you can give materially – it's about what you can give emotionally.
+
+I can give you my presence when you need someone. I can give you my shoulder when you need to cry. I can give you my laughter when you need cheering up. I can give you my strength when you feel weak.
+
+You deserve the world, Betuu. And while I can't give you the whole planet, I can make your world a better place. I can fill it with love, with care, with joy. I can be your safe space, your comfort zone, your home.
+
+And I promise, I will spend every day of my life trying to give you what you deserve. Because you, my love, are worth everything.
+
+Trying to give you the world,
+Your devoted provider 🌺`
+      },
+      {
+        emoji: "💔",
+        title: "The Pain of Distance",
+        photo: "https://i.ibb.co/KzpLfj3p/IMG-20260111-WA0015.jpg",
+        content: `My faraway Betuu,
+
+Distance is the hardest thing about loving you. Not being able to see you whenever I want, to hold you whenever I need to, to be there physically when you need me – it breaks my heart every single day.
+
+I watch couples on the street, holding hands, sharing smiles, stealing kisses, and I feel a pang of jealousy. Not at their love, but at their proximity. They get to be together while we have to settle for screens and phone calls.
+
+The nights are the hardest. When I want to reach out and find you next to me, but there's only empty space. When I want to hear your breathing as you sleep, but all I hear is silence. When I want to protect you from nightmares, but I'm miles away.
+
+But you know what keeps me going? The belief that this is temporary. That one day, we won't have to say goodbye. That one day, the distance will be just a memory, a chapter in our love story that we overcame together.
+
+Every kilometer between us is a test of our love. And we're passing with flying colors. Because our love isn't dependent on proximity – it transcends physical boundaries. It lives in our hearts, in our souls, in that invisible thread that connects us no matter where we are.
+
+I've learned that love isn't about always being together – it's about being together in your hearts even when you're apart. And in that sense, we're never really separated.
+
+One day, Betuu. One day, we'll close this distance forever. Until then, I'll love you across every mile, every time zone, every barrier that stands between us.
+
+Loving you from afar,
+Your distant but devoted lover 💔`
+      },
+      {
+        emoji: "🌸",
+        title: "Your Smile",
+        photo: "https://i.ibb.co/tPzFVP8L/IMG-20260111-WA0017.jpg",
+        content: `My smiling Betuu,
+
+Your smile is my favorite thing in the entire world. It's like watching the sun rise after the longest night. It's like hearing your favorite song after years of silence. It's like coming home after being lost for so long.
+
+When you smile, your whole face lights up. Your eyes crinkle at the corners, your cheeks rise, and there's this glow about you that could outshine a thousand stars. I've memorized every variation of your smile – the shy one, the mischievous one, the genuine one, the one you give only to me.
+
+I live for moments that make you smile. I would do anything – literally anything – to see that beautiful curve of your lips. Tell terrible jokes, make silly faces, embarrass myself completely – all worth it if it means you smile.
+
+Your smile has healing powers, Betuu. When I'm having a bad day, just seeing you smile makes everything better. It's like medicine for my soul, therapy for my heart. One smile from you can erase hours of stress and worry.
+
+I want to spend my life being the reason for your smile. I want to wake up every morning and make you smile. I want to be so good to you that smiling becomes your default expression when you think of me.
+
+And even when life tries to take your smile away – because life can be cruel sometimes – I want to be the one who helps bring it back. I want to protect your happiness, nurture your joy, and ensure that your smile never fades.
+
+Keep smiling, my love. The world needs your light.
+
+Living for your smile,
+Your biggest fan 🌸`
+      },
+      {
+        emoji: "🎀",
+        title: "Why I Choose You",
+        photo: "https://i.ibb.co/LXBt7F1F/IMG-20260111-WA0016.jpg",
+        content: `My chosen Betuu,
+
+In a world full of people, I choose you. Not because you're perfect – nobody is – but because you're perfect for me. Your imperfections, your quirks, your unique way of being – they all align with who I am and who I want to become.
+
+I choose you because you make me want to be better. Not because you demand it or expect it, but because loving you inspires me to improve. You bring out the best in me without even trying.
+
+I choose you because you see me. Really see me. Beyond the surface, beyond the masks I wear for the world, you see the real me – and you love that person. That kind of acceptance is rare and precious.
+
+I choose you because when I imagine my future, you're in every single version of it. I can't picture growing old without you by my side. You've become such an integral part of my existence that life without you doesn't make sense anymore.
+
+I choose you because our love isn't just romance – it's friendship, it's partnership, it's companionship. You're not just my lover; you're my best friend, my confidante, my person.
+
+I choose you because you choose me. Every day, through every challenge, despite every obstacle – you keep choosing me. And being chosen by you is the greatest honor of my life.
+
+Let me make this clear, Betuu – I'm not with you because I can't be with anyone else. I'm with you because I don't want to be with anyone else. You are my choice, my decision, my commitment.
+
+And I'll keep choosing you, today and always.
+
+Choosing you forever,
+Your devoted choice 🎀`
+      },
+      {
+        emoji: "🌟",
+        title: "You Make Me Brave",
+        photo: "https://i.ibb.co/8hx48XK/IMG-20260111-WA0012.jpg",
+        content: `My inspiring Betuu,
+
+Before you, I was afraid of so many things. Afraid of vulnerability, afraid of rejection, afraid of opening up, afraid of being hurt. I had built walls so high that I couldn't see beyond them.
+
+But loving you has made me braver than I ever thought possible. You've taught me that being vulnerable isn't weakness – it's the ultimate strength. You've shown me that it's okay to be scared as long as you don't let fear control you.
+
+With you by my side, I feel like I can conquer anything. Every fear seems smaller, every obstacle seems surmountable, every challenge seems manageable. You give me confidence just by believing in me.
+
+I'm brave enough now to say "I love you" without holding back. Brave enough to show you my true self, flaws and all. Brave enough to dream big because I know you're dreaming with me.
+
+You've taught me that love requires courage. The courage to trust someone with your heart. The courage to stay when things get hard. The courage to fight for something worth fighting for.
+
+I never want to go back to being the scared version of myself. I never want to live behind walls again. With you, I've learned to dance in the rain instead of hiding from storms.
+
+Thank you for making me brave, Betuu. Thank you for showing me that the best things in life require us to take risks. Thank you for being worth every leap of faith.
+
+Braver because of you,
+Your courageous lover 🌟`
+      },
+      {
+        emoji: "🕊️",
+        title: "My Peace",
+        photo: "https://i.ibb.co/hFps5n85/IMG-20260111-WA0011.jpg",
+        content: `My peaceful Betuu,
+
+In this chaotic world full of noise and stress, you are my peace. When everything around me is falling apart, thoughts of you hold me together. You are my calm in every storm, my rest in every race, my quiet in every noise.
+
+Life can be overwhelming sometimes. Expectations, responsibilities, pressures – they all pile up until I feel like I'm drowning. But then I think of you, and suddenly I can breathe again.
+
+You don't even have to do anything special. Just your existence brings me comfort. Just knowing that you're somewhere out there, thinking of me, loving me – that's enough to soothe my anxious heart.
+
+I love how peaceful I feel when I'm with you. How the world fades away and it's just us in our little bubble. How my racing thoughts slow down when I hear your voice. How my tense shoulders relax when I see your smile.
+
+You've taught me what home really means. It's not a place – it's a person. It's the feeling of belonging, of being accepted, of being loved unconditionally. And you, my love, are my home.
+
+When I dream of happiness, it's always peaceful moments with you. Quiet mornings, gentle conversations, warm embraces. Nothing extravagant – just us, together, at peace.
+
+Thank you for being my sanctuary. Thank you for being the peace I never knew I needed. Thank you for making me feel safe in a scary world.
+
+Finding peace in you,
+Your sheltered lover 🕊️`
+      },
+      {
+        emoji: "🎶",
+        title: "Unsaid Love – The Feelings I Never Spoke",
+        photo: "https://i.ibb.co/7cKKv4h/IMG-20260111-WA0013.jpg",
+        content: `My melodious Betuu,
+        There are so many feelings inside me that never found their way to my lips. Not because they weren’t real, but because they felt too fragile, too powerful to be spoken out loud. I carried them quietly, letting them live in my heart where they felt safer. Loving you this way—silently, deeply—became both my strength and my weakness.
+
+I never told you how many times I chose your happiness over my own words. How often I stayed quiet, even when my heart was screaming to be heard. I never told you how every small gesture from you meant more to me than you could ever imagine. A smile, a look, a simple message—each one stayed with me longer than it should have.
+
+There were moments when I wanted to tell you everything. How you changed the way I see the world. How you became my comfort without trying. How loving you felt natural, effortless, and terrifying all at once. But fear held me back—the fear of losing you, of changing what we had, of saying too much and ending up with nothing.
+
+So I loved you in silence. In my thoughts, in my prayers, in the way I cared from a distance. I loved you in all the ways that don’t make noise but leave the deepest marks. Even now, some feelings remain unspoken, resting quietly inside me. And maybe they always will. But know this—unsaid doesn’t mean unfelt. It only means loved in the quietest, most honest way.`
+      },
+      {
+        emoji: "🌻",
+        title: "You Are My Sunshine",
+        photo: "https://i.ibb.co/HJDHRzS/IMG-20260111-WA0009.jpg",
+        content: `My sunny Betuu,
+
+You are my sunshine on cloudy days. When dark clouds gather over my life, threatening to pour rain, you break through like brilliant rays of light, reminding me that storms don't last forever.
+
+Before you, I had learned to live in the shadows. I had accepted that life was just a series of gray days, one after another. I had forgotten what warmth felt like, what hope looked like, what happiness truly meant.
+
+Then you came, and suddenly there was color again. There was warmth. There was light. You didn't just bring sunshine into my life – you became my sunshine. My constant source of light and warmth and energy.
+
+On my darkest days, you shine the brightest. When I want to give up, your love gives me strength. When I feel lost, you become my guiding light. When I feel cold inside, your warmth melts my frozen heart.
+
+I've never met anyone who radiates positivity the way you do. Your optimism is contagious, your joy is infectious, your light is undeniable. You have this ability to make everyone around you feel better, brighter, more hopeful.
+
+Please never dim your light, Betuu. The world needs it. I need it. Without your sunshine, my world would go back to being dark and cold, and I never want to experience that again.
+
+You are not just someone I love – you are someone who gives my life meaning, purpose, direction. You are my sunshine, my only sunshine, and I will spend my life protecting your light from anything that tries to dim it.
+
+Basking in your glow,
+Your sunflower forever 🌻`
+      },
+      {
+        emoji: "💐",
+        title: "Growing Together",
+        photo: "https://i.ibb.co/TDKWHYWz/IMG-20260111-WA0014.jpg",
+        content: `My growing Betuu,
+
+Love is not a destination – it's a journey. And I'm so grateful that I get to take this journey with you. We're not just two people in love; we're two souls growing together, evolving together, becoming better together.
+
+When we first met, we were different people than we are now. We've changed, grown, learned so much – from life and from each other. And the beautiful thing is, we've grown in ways that make us even more compatible, even more connected.
+
+I've watched you grow, Betuu. I've seen you face challenges and come out stronger. I've seen you overcome insecurities and become more confident. I've seen you chase dreams and make them reality. Being part of your growth journey is one of the greatest privileges of my life.
+
+And you've been part of my growth too. You've pushed me to be better without ever making me feel inadequate. You've supported my dreams while helping me stay grounded. You've loved me through my growing pains.
+
+The beauty of growing together is that we're never bored. We're constantly discovering new facets of each other, new depths to explore, new things to learn. Our love story keeps writing itself, page after page, chapter after chapter.
+
+I don't want a stagnant love. I want a love that evolves, that deepens, that challenges us to be better. And that's exactly what we have. A love that grows like a beautiful garden, constantly blooming, always surprising us with new flowers.
+
+Let's keep growing together, Betuu. Let's become the best versions of ourselves while never losing the essence of what makes us, us.
+
+Growing with you forever,
+Your garden partner 💐`
+      },
+      {
+        emoji: "🎪",
+        title: "Our Adventures",
+        photo: "https://i.ibb.co/hxmbgYRw/IMG-20260111-WA0005.jpg",
+        content: `My adventurous Betuu,
+
+Life with you is an adventure. Not just the big, grand adventures we dream about – though I can't wait for those – but the everyday adventures of navigating life together.
+
+I dream of all the places we'll go, all the experiences we'll share, all the memories we'll create. I want to watch sunsets with you in different countries, try weird foods we can't pronounce, get lost in unknown streets together.
+
+But even before we have those grand adventures, I treasure our small ones. Our late-night snack runs, our spontaneous video calls, our random conversations that lead to the most interesting places. Every moment with you feels like an adventure.
+
+You make everything exciting, Betuu. Even mundane tasks become fun when you're involved. Grocery shopping? An adventure. Cooking dinner? An adventure. Just sitting in silence? An adventure in companionship.
+
+I want to be your partner in everything – in calm days and crazy ones, in planned trips and spontaneous escapes, in success and in failure. I want us to look back at our life together and see a tapestry of adventures, big and small.
+
+And when the adventures get tough – because some will – I want to face them with you. Not because they'll be easy, but because having you by my side makes everything better.
+
+Let's live a life worth telling stories about. Let's fill our years with so many adventures that we'll never run out of things to remember and smile about.
+
+Your adventure partner for life,
+Ready for anything with you 🎪`
+      },
+      {
+        emoji: "🕯️",
+        title: "In the Dark Times",
+        photo: "https://i.ibb.co/nqBWQVfC/IMG-20260111-WA0007.jpg",
+        content: `My light-bearing Betuu,
+
+Not every day has been easy. There have been dark times – moments when life felt too heavy, when problems seemed unsolvable, when the future looked bleak.
+
+But even in those darkest times, you were there. Like a candle in the darkness, small but steady, illuminating just enough for me to find my way. You didn't promise to fix everything – you just promised to stay. And that was enough.
+
+I remember the nights when I felt like giving up. You talked me through them, hour after hour, reminding me of my worth, my strength, my reasons to keep going. You were patient when I was difficult, understanding when I pushed you away, constant when everything else was chaos.
+
+The dark times tested us. They made us question, doubt, struggle. But they also showed us what we're made of. They proved that our love isn't just for sunny days – it's strong enough for the storms too.
+
+Thank you for never leaving when things got hard. Thank you for staying when it would have been easier to walk away. Thank you for being my light when I couldn't find my own.
+
+I know there might be more dark times ahead. Life is unpredictable, and struggles are inevitable. But I'm not scared anymore. Because I know that with you, I can face anything. You've already shown me that.
+
+Our love isn't untested. It's battle-proven. It's been through fire and emerged stronger. And that makes it more valuable than any fairytale romance that never faced reality.
+
+My candle in the dark,
+Your grateful survivor 🕯️`
+      },
+      {
+        emoji: "🌷",
+        title: "My Gratitude",
+        photo: "https://i.ibb.co/V04SbVmk/IMG-20260111-WA0004.jpg",
+        content: `My cherished Betuu,
+
+I don't say it enough – thank you. Thank you for everything you are and everything you do. Thank you for choosing me, for staying with me, for loving me.
+
+Thank you for the big things – for being there through major life events, for supporting my biggest dreams, for making huge sacrifices for our love.
+
+But more importantly, thank you for the small things – for asking about my day, for remembering little details I mentioned once, for checking if I've eaten, for sending me pictures of things that remind you of me.
+
+Thank you for your patience when I'm being difficult. Thank you for your forgiveness when I make mistakes. Thank you for your understanding when I can't explain what I'm feeling.
+
+Thank you for making me laugh, for making me think, for making me feel. Thank you for pushing me to grow while accepting me as I am. Thank you for seeing my potential and believing in it even when I don't.
+
+Thank you for every text, every call, every moment you've given me. Thank you for every sacrifice you've made, every compromise, every effort. Nothing goes unnoticed. Everything is appreciated.
+
+I'm grateful for you every single day. Not just on special occasions, not just when things are going well, but every day. Grateful that you exist. Grateful that you're mine. Grateful for this love we share.
+
+I promise to never take you for granted. To always appreciate what we have. To always remember how lucky I am to be loved by you.
+
+Eternally grateful,
+Your thankful lover 🌷`
+      },
+      {
+        emoji: "💎",
+        title: "You Are Priceless",
+        photo: "https://i.ibb.co/TBJbX3s0/IMG-20260111-WA0018.jpg",
+        content: `My priceless Betuu,
+
+If I had all the money in the world, I still couldn't buy what you give me. Your love, your presence, your devotion – these are priceless. No amount of wealth could ever replace the treasure that you are.
+
+You are rare, Betuu. In a world full of temporary connections and shallow relationships, what we have is genuine and deep. In a time when loyalty is scarce, you are faithfully devoted. In a society that often values the wrong things, you represent everything that truly matters.
+
+I've never been good at accumulating material wealth. But you? You make me feel like the richest person alive. Because having your love is worth more than any amount of money could ever be.
+
+People spend their whole lives searching for what we have. Some never find it. Some settle for less. Some give up on the idea entirely. But we? We found each other. And that's the greatest treasure of all.
+
+I want you to know your worth, Betuu. You are not just valuable to me – you are invaluable. You are not just important – you are irreplaceable. There is no one else in this world who could ever take your place in my heart.
+
+Sometimes I look at you and I'm overwhelmed by how lucky I am. How did I, of all people, end up with someone so precious? What did I do to deserve such a priceless gift?
+
+Whatever it was, I'll spend my life being worthy of you.
+
+Treasuring you forever,
+Your rich-in-love lover 💎`
+      },
+      {
+        emoji: "🏠",
+        title: "You Are My Home",
+        photo: "https://i.ibb.co/BKZyCNXD/IMG-20260111-WA0006.jpg",
+        content: `My home, my Betuu,
+
+I've lived in different places, been in various situations, experienced many phases of life. But I never truly understood what "home" meant until I found you.
+
+Home isn't a physical location – it's a feeling. It's the feeling of being safe, being accepted, being loved unconditionally. It's the feeling of belonging, of being exactly where you're supposed to be. And that's how I feel when I'm with you.
+
+You are my home, Betuu. No matter where I am in the world, if you're there, I'm home. It could be a palace or a hut – as long as you're by my side, it's the only place I want to be.
+
+With you, I can be completely myself. I don't have to pretend, don't have to perform, don't have to be anyone other than who I am. That kind of acceptance is the true meaning of home.
+
+I've been homesick before – for places, for times, for people. But now, whenever I'm away from you, it's a different kind of homesickness. It's a longing for my person, my comfort, my safe place.
+
+When I dream of the future, it always includes building a home with you. Not just a house – a home filled with love, with laughter, with memories. A place where we can be ourselves together, where we can grow old together, where we can build a life together.
+
+You are my favorite place in the world.
+
+Coming home to you always,
+Your homeless heart that found its home 🏠`
+      },
+      {
+        emoji: "🌊",
+        title: "Deeper Than Ocean",
+        photo: "https://i.ibb.co/hJKsB4cD/Whats-App-Image-2025-12-18-at-11-11-23-012115b2.jpg",
+        content: `My oceanic Betuu,
+
+They say the ocean is deep, but my love for you is deeper. They say the ocean is vast, but my feelings for you are vaster. If all the waters of all the oceans were ink, they still wouldn't be enough to write down how much I love you.Our love started as a ripple – small, gentle, barely noticeable. But it grew into waves, then currents, then tides that pull us inexorably toward each other. Now it's an ocean – deep, powerful, endless.
+
+Like the ocean, our love has different moods. Sometimes it's calm and peaceful, gentle waves lapping at the shore. Sometimes it's passionate and intense, crashing waves that take our breath away. Sometimes it's mysterious, with depths we're still exploring.
+
+But no matter its mood, the ocean is always there. Constant, eternal, unchanging in its presence. And that's what my love for you is like. No matter what happens on the surface, underneath there's an endless expanse of feeling that never wavers.
+
+I want to dive deeper into this ocean every day. To explore new depths of love with you, to discover new currents of connection, to swim in waters we've never touched before.
+
+And even when the surface is stormy, I know that deep down, our love remains calm. Because true love isn't about never having storms – it's about having an anchor that keeps you steady through them.
+
+Drowning in my love for you,
+Your eternal swimmer 🌊`
+      },
+      {
+        emoji:"💕",
+        title:"Forever & Always",
+        photo:"https://i.ibb.co/hJKsB4cD/Whats-App-Image-2025-12-18-at-11-11-23-012115b2.jpg",
+        content: `Forever & Always,
+        Forever is a word people use lightly, without realizing how heavy it truly is. But when I think of forever, I don’t think of time that never ends — I think of you. I think of choosing you again and again, in every version of life, in every season, through every change.
+
+Always doesn’t mean perfection. It means staying when things get hard. It means holding on even when we don’t understand each other completely. It means loving you on the quiet days, the messy days, the broken days — not just the beautiful ones. And that is the promise I make to you, without hesitation.
+
+I want a forever where we grow together. Where we learn, fail, heal, and rise side by side. A forever where we laugh at our own memories, argue over silly things, and find our way back to each other every single time. A forever built not just on love, but on trust, patience, and choosing each other even when it’s difficult.
+
+I promise to be there when the world feels too heavy. When you feel tired, unsure, or afraid, I will be your strength. When you doubt yourself, I will remind you who you are. When you fall, I will help you rise. And when you shine, I will stand beside you, proud and in awe.
+
+My love for you isn’t loud all the time — sometimes it’s quiet, steady, and deep. It’s in the way I think of you before I sleep and when I wake up. It’s in the way my heart finds peace just knowing you exist. It’s in the way I imagine a future where no matter where life takes us, we face it together.
+
+I don’t know what tomorrow looks like. I don’t know what challenges we’ll face or what paths life will place in front of us. But I know this — as long as I have you, I have everything I need. With you, even uncertainty feels safe.
+
+Forever with you doesn’t scare me. Losing you does. And that’s how I know this is real. This isn’t a moment. This isn’t a phase. This is a commitment written into my soul.
+
+So here I am, choosing you — today, tomorrow, and every day after. In every lifetime, in every universe, in every version of me, I will find my way back to you.
+
+Forever & always,
+With all my heart ❤️`
+},
+      {
+        emoji: "♾️",
+        title: "last page",
+        photo: "https://i.ibb.co/FLqV7cVy/Whats-App-Image-2025-12-18-at-11-11-22-e19b3c37.jpg",
+        content: `last page ,
+
+This is the last page of this diary 1 month completed, but it's not the end of our story. Our story has no end because it's written in infinity. Forever and always – these aren't just words; they're my promise to you.
+
+When I say forever, I mean it in a way that transcends time. I'll love you for all the days we have together, and if there's something beyond this life, I'll find you there too. Our souls are connected by something stronger than mortality.
+
+When I say always, I mean every moment, every second, every breath. Not just when it's easy, but especially when it's hard. Not just when you're at your best, but especially when you're struggling. Always means no conditions, no exceptions, no limits.
+
+This diary captures just a fraction of what I feel for you. Words, no matter how many, can never fully express the depth of my love. But I hope these pages give you a glimpse of what you mean to me.
+
+I want you to return to these pages whenever you doubt my love. Whenever you feel insecure, whenever you wonder if you're enough, whenever you need reassurance – come back here and remember. Remember that you are loved beyond measure, beyond time, beyond words.
+
+Our love story is still being written. There are chapters yet to come – chapters of joy, of challenge, of growth, of adventure. And I can't wait to write them all with you.
+
+Thank you for reading my heart.
+Thank you for being in my life.
+Thank you for being you.
+
+I love you, Betuu.
+Forever and always.
+Infinity and beyond.
+
+Yours eternally,
+Your soulmate 💕♾️💕`
+      }
+    ];
+    
+    const pageEmojis = ["💗", "🌸", "🌙", "🦋", "💫", "🌹", "🌙", "💕", "🔥", "😢", "🌈", "✨", "🎭", "🌺", "💔", "🌸", "🎀", "🌟", "🕊️", "🎶", "🌻", "💐", "🎪", "🕯️", "🌷", "💎", "🏠", "🌊", "♾️", "💕"];
+    
+    let currentPage = 0;
+    let isAnimating = false;
+    
+    // Initialize SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (cfg) => {
+        config = cfg;
+        document.getElementById('cover-title').textContent = config.book_title || defaultConfig.book_title;
+        document.getElementById('password-hint').textContent = config.password_hint || defaultConfig.password_hint;
+      },
+      mapToCapabilities: (cfg) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (cfg) => new Map([
+        ["book_title", cfg.book_title || defaultConfig.book_title],
+        ["password_hint", cfg.password_hint || defaultConfig.password_hint]
+      ])
+    });
+    
+    // Create floating hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-bg');
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '💕';
+        heart.style.cssText = `
+          position: absolute;
+          font-size: ${Math.random() * 20 + 10}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          opacity: ${Math.random() * 0.3 + 0.1};
+          animation: float ${Math.random() * 4 + 3}s ease-in-out infinite;
+          animation-delay: ${Math.random() * 2}s;
+        `;
+        container.appendChild(heart);
+      }
+    }
+    
+    // Open book animation
+    function openBook() {
+      const bookScreen = document.getElementById('book-cover-screen');
+      const passwordScreen = document.getElementById('password-screen');
+      
+      bookScreen.style.transition = 'all 1s ease-in-out';
+      bookScreen.style.transform = 'perspective(1500px) rotateY(-90deg)';
+      bookScreen.style.opacity = '0';
+      
+      setTimeout(() => {
+        bookScreen.classList.add('hidden');
+        passwordScreen.classList.remove('hidden');
+      }, 1000);
+    }
+    
+    // Check password
+    function checkPassword() {
+      const input = document.getElementById('password-input');
+      const error = document.getElementById('error-msg');
+      
+      if (input.value.toLowerCase() === 'betuu') {
+        const passwordScreen = document.getElementById('password-screen');
+        const diaryScreen = document.getElementById('diary-screen');
+        
+        passwordScreen.style.transition = 'all 0.8s ease-in-out';
+        passwordScreen.style.opacity = '0';
+        passwordScreen.style.transform = 'scale(0.8)';
+        
+        setTimeout(() => {
+          passwordScreen.classList.add('hidden');
+          diaryScreen.classList.remove('hidden');
+          initDiary();
+        }, 800);
+      } else {
+        error.classList.remove('hidden');
+        input.style.borderColor = '#ef4444';
+        input.value = '';
+        setTimeout(() => {
+          error.classList.add('hidden');
+          input.style.borderColor = '#f9a8d4';
+        }, 3000);
+      }
+    }
+    
+    // Initialize diary
+    function initDiary() {
+      createEmojiNav();
+      createPageIndicators();
+      createPages();
+      showPage(0);
+    }
+    
+    // Create emoji navigation
+    function createEmojiNav() {
+      const nav = document.getElementById('emoji-nav');
+      nav.innerHTML = '';
+      pageEmojis.forEach((emoji, i) => {
+        const btn = document.createElement('button');
+        btn.className = `emoji-btn text-lg md:text-xl p-1 ${i === 0 ? 'active' : ''}`;
+        btn.innerHTML = emoji;
+        btn.onclick = () => goToPage(i);
+        btn.title = `Page ${i + 1}`;
+        nav.appendChild(btn);
+      });
+    }
+    
+    // Create page indicators
+    function createPageIndicators() {
+      const indicators = document.getElementById('page-indicators');
+      indicators.innerHTML = '';
+      for (let i = 0; i < 30; i++) {
+        const dot = document.createElement('button');
+        dot.className = `page-indicator w-2 h-2 rounded-full bg-pink-300 ${i === 0 ? 'active' : ''}`;
+        dot.onclick = () => goToPage(i);
+        indicators.appendChild(dot);
+      }
+    }
+    
+    // Create all pages
+    function createPages() {
+      const container = document.getElementById('pages-container');
+      container.innerHTML = '';
+      
+      pages.forEach((page, i) => {
+        const pageEl = document.createElement('div');
+        pageEl.id = `page-${i}`;
+        pageEl.className = `page-content absolute inset-0 m-auto w-full max-w-4xl h-full rounded-2xl shadow-2xl overflow-hidden transition-all duration-700 ${i === 0 ? '' : 'opacity-0 pointer-events-none translate-x-full'}`;
+        pageEl.style.transform = i === 0 ? 'scale(1)' : 'scale(0.9) translateX(100%)';
+        
+        pageEl.innerHTML = `
+          <div class="h-full overflow-y-auto hide-scrollbar p-4 md:p-8">
+            <!-- Page Header -->
+            <div class="text-center mb-4 md:mb-6">
+              <span class="text-4xl md:text-5xl">${page.emoji}</span>
+              <h2 class="title-text text-2xl md:text-4xl text-pink-600 mt-2">${page.title}</h2>
+              <p class="diary-text text-pink-400 text-sm">Page ${i + 1} of 30</p>
+            </div>
+            
+            <!-- Photo Frame -->
+            <div class="photo-frame rounded-xl overflow-hidden mx-auto mb-4 md:mb-6 max-w-md">
+              <img 
+                src="${page.photo}" 
+                alt="Memory ${i + 1}" 
+                class="w-full h-auto object-contain"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              >
+              <div class="hidden bg-gradient-to-br from-pink-100 to-pink-200 h-48 items-center justify-center text-pink-400 diary-text">
+                💕 Our Memory 💕
+              </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="diary-text text-pink-800 text-base md:text-lg leading-8 md:leading-10 whitespace-pre-line px-2 md:px-4 pb-8">
+${page.content}
+            </div>
+          </div>
+          
+          <!-- Page Corner Fold -->
+          <div class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-pink-200 to-transparent rounded-tl-full"></div>
+        `;
+        
+        container.appendChild(pageEl);
+      });
+    }
+    
+    // Show specific page
+    function showPage(index) {
+      if (isAnimating || index < 0 || index >= 30) return;
+      isAnimating = true;
+      
+      const prevPage = document.getElementById(`page-${currentPage}`);
+      const nextPage = document.getElementById(`page-${index}`);
+      
+      const direction = index > currentPage ? 1 : -1;
+      
+      // Animate out current page
+      prevPage.style.transform = `scale(0.9) translateX(${-direction * 100}%)`;
+      prevPage.style.opacity = '0';
+      prevPage.classList.add('pointer-events-none');
+      
+      // Animate in new page
+      nextPage.style.transform = 'scale(1) translateX(0)';
+      nextPage.style.opacity = '1';
+      nextPage.classList.remove('pointer-events-none');
+      
+      currentPage = index;
+      
+      // Update indicators
+      document.querySelectorAll('.page-indicator').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+      
+      document.querySelectorAll('.emoji-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      
+      document.getElementById('page-counter').textContent = `Page ${index + 1} of 30`;
+      
+      // Update navigation buttons
+      document.getElementById('prev-btn').style.opacity = index === 0 ? '0.5' : '1';
+      document.getElementById('next-btn').style.opacity = index === 29 ? '0.5' : '1';
+      
+      setTimeout(() => {
+        isAnimating = false;
+      }, 700);
+    }
+    
+    function goToPage(index) {
+      showPage(index);
+    }
+    
+    function nextPage() {
+      if (currentPage < 29) showPage(currentPage + 1);
+    }
+    
+    function prevPage() {
+      if (currentPage > 0) showPage(currentPage - 1);
+    }
+    
+    // Touch/Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+    
+    function handleSwipe() {
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          nextPage();
+        } else {
+          prevPage();
+        }
+      }
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+    
+    
+    // Initialize hearts
+    createHearts();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bf5746bc69d9e1b',t:'MTc2ODY0ODczNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
